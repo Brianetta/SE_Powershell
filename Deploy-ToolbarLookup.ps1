@@ -17,6 +17,30 @@ $SpaceEngineers = Join-Path $SteamPath "steamapps\common\SpaceEngineers\Content"
 $Localization = @{}
 Select-Xml -Path (Join-Path $SpaceEngineers "Data\Localization\MyTexts.resx") -XPath "root/data" | Select-Object -ExpandProperty Node | ForEach-Object {$Localization[$_.name] = $_.value}
 
+#region MDK2_Wiki
+# Going to scrape the (English) translated action names from the MDK2 wiki. @Malware maintains this with each Space Engineers release.
+$ActionScrape = Invoke-WebRequest -UseBasicParsing -Uri 'https://malforge.github.io/spaceengineers/pbapi/List-Of-Terminal-Properties-And-Actions.html'
+$actions,$flip = $false
+$ActionNames = @{}
+foreach ($line in $ActionScrape.Content -split '\n'){
+    if ($line -match 'h3 id="actions') {
+        $actions = $true
+        $flip = $true
+    } elseif ($line -match 'h3 id=') {
+        $actions = $false
+    }
+    if($line -match '<td>' -and $actions){
+        if($flip) {
+            $key = $line -replace '<td>','' -replace '</td>',''
+        } else {
+            $value = $line -replace '<td>','' -replace '</td>',''
+            $ActionNames[$key] = $value
+        }
+        $flip = !$flip
+    }
+}
+#endregion MDK2_Wiki
+
 $BlockNames=@{}
 foreach ($sbc in (Join-Path $SpaceEngineers 'Data\CubeBlocks\Cube*' | Get-ChildItem)) {
     [xml]$cubeblocks = Get-Content $sbc.FullName
@@ -97,7 +121,7 @@ foreach($Blueprint in $Blueprints[$selected.ID]){
                 Select-Object -Property Index -ExpandProperty Data |
                 Select-Object -Property `
                     Index,
-                    @{Name='Action';Expr={if ($null -eq $_.Action){'Tool/Weapon'} else {$_.Action}}},
+                    @{Name='Action';Expr={if ($null -eq $_.Action){'Tool/Weapon'} else {$ActionNames[$_.Action]}}},
                     GroupName,
                     @{Name='Name';Expr={
                         if($null -eq $_.GroupName) {
