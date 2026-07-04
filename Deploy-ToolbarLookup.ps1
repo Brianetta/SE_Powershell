@@ -56,7 +56,9 @@ if($IsLinux) {
                 @{Name='Folder';Expr={Split-Path $_.FullName -Parent | Split-Path -Parent | Split-Path -Leaf}}, `
                 @{Name='Name';Expr={$_.Directory | Split-Path -Leaf}}
         ++$i
-    }) | Out-GridView -Title "Select blueprint(s)" -PassThru
+    }) |
+    Sort-Object -Property Folder,Name |
+    Out-GridView -Title "Select blueprint(s)" -PassThru
 }
 
 $html=@{}
