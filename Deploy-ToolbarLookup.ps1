@@ -272,9 +272,9 @@ $index +=@'
 '@
 
 Invoke-WebRequest 'https://matcha.mizu.sh/matcha.css' -UseBasicParsing -OutFile 'matcha.css'
+$location = Join-Path $OutputFolder -ChildPath 'index.html'
 $index | Set-Content ($location)
 Pop-Location
-$location = Join-Path $OutputFolder -ChildPath 'index.html'
 if($IsLinux){
     xdg-open $location
 } else {
