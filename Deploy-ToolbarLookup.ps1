@@ -53,7 +53,7 @@ foreach ($sbc in (Join-Path $SpaceEngineers 'Data\CubeBlocks\Cube*' | Get-ChildI
 $ECEvent = $EntityComponents.Definitions.EntityComponents.EntityComponent | Where-Object -Property type -like 'MyObjectBuilder_Event*'
 
 if($IsLinux) {
-    $BluePrintBase = "$SteamPath/steamapps/compatdata/244850/pfx/drive_c/users/steamuser/AppData/SpaceEngineers/Blueprints"
+    $BluePrintBase = "$SteamPath/steamapps/compatdata/244850/pfx/drive_c/users/steamuser/AppData/Roaming/SpaceEngineers/Blueprints"
 }else {
     $BlueprintBase = "$($env:APPDATA)\SpaceEngineers\Blueprints"
 }
