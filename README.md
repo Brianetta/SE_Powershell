@@ -30,6 +30,8 @@ Creates HTML files describing all fo the toolbars and block references in select
 blueprints. Run the script, then select one or more blueprints. HTML files will be
 created in your home folder, and launched in your browser.
 
+Examples (taken from in-game Economy ship blueprints) can be seen [here](https://lothen.ppcis.org/SE_Blueprint_References/).
+
 Matcha.css will be downloaded from https://matcha.mizu.sh/
 
 **Command-line options**
