@@ -217,6 +217,7 @@ foreach($Blueprint in $Blueprints[$selected.ID]){
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="utf-8">
 <title>Block references for {0}</title>
 <link rel="stylesheet" href="../matcha.css">
 </head>
@@ -251,6 +252,7 @@ $index = @'
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="utf-8">
 <title>Block references for blueprints</title>
 <link rel="stylesheet" href="matcha.css">
 </head>
