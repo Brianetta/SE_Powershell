@@ -26,7 +26,7 @@ match your chosen colour.
 
 ## Deploy-ToolbarLookup
 
-Creates HTML files describing all fo the toolbars and block references in selected
+Creates HTML files describing all of the toolbars and block references in selected
 blueprints. Run the script, then select one or more blueprints. HTML files will be
 created in your home folder, and launched in your browser.
 
